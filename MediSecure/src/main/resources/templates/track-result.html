@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Track Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Appointment Tracking</h2>
+
+    <div th:if="${appointment != null}">
+
+        <h3 th:text="${appointment.patientName}"></h3>
+
+        <p>
+            Appointment ID:
+            <span th:text="${appointment.appointmentId}"></span>
+        </p>
+
+        <p>
+            Token Number:
+            <span th:text="${appointment.tokenNumber}"></span>
+        </p>
+
+        <p>
+            Doctor:
+            <span th:text="${appointment.doctorName}"></span>
+        </p>
+
+        <p>
+            Date:
+            <span th:text="${appointment.appointmentDate}"></span>
+        </p>
+
+        <p>
+            Time:
+            <span th:text="${appointment.appointmentTime}"></span>
+        </p>
+
+        <p>
+            Status:
+            <span th:text="${appointment.appointmentStatus}"></span>
+        </p>
+
+        <p>
+            Queue Status:
+            <span th:text="${appointment.queueStatus}"></span>
+        </p>
+
+        <a th:href="@{/appointment/pdf/{id}(id=${appointment.id})}"
+           class="btn btn-success">
+            Download Appointment Slip
+        </a>
+
+    </div>
+
+    <div th:if="${appointment == null}">
+        <h3 style="color:red">
+            Invalid Appointment ID or OTP
+        </h3>
+    </div>
+
+</div>
+
+</body>
+</html>
